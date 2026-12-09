@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Quick EntryList
 // @namespace        http://tampermonkey.net/
-// @version        4.6
+// @version        4.7
 // @description        記事の編集の機能拡張
 // @author        Ameba Blog User
 // @match        https://blog.ameba.jp/ucs/entry/srventrylist*
@@ -1234,7 +1234,23 @@ if(location.pathname.includes('top.do')){ // 管理トップの場合
                             'color: #fff; background: #2196f3;">下書き</span>'; }}}
             else{ // 下書きでない未来記事
                 EntryStatus.innerHTML=
-                    '未来記事'; }}}
+                    '未来記事'; }}
+
+        if(!recentE[k].querySelector('.recentEntry__itemContents--link')){
+            let editButtton=recentE[k].querySelector('.recentEntry__editButton');
+            let href=editButtton.href;
+            let pageID=href.split("?id=")[1];
+
+            let blog_link=document.querySelector('.user__blogInfo > a');
+            let blogURL=blog_link.href;
+
+            let link=
+                '<a style="margin-left: 60px; text-decoration: none;" href="'+
+                blogURL +'/entry-'+ pageID +'.html" target="_blank">□ 記事のURL</a>'
+
+            let time=recentE[k].querySelector('.recentEntry__itemSubInfo time');
+            if(time){
+                time.insertAdjacentHTML('beforeend', link); }}}
 
 
     let time=document.querySelectorAll('.recentEntry__itemSubInfo time');
